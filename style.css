@@ -1,0 +1,102 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  background: url('images/hero.jpg') center/cover no-repeat;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-color: rgba(0,0,0,0.05);
+  z-index: 1;
+}
+
+/* Top-Center Buttons Box */
+.button-box {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 255, 255, 0.8);
+  padding: 15px 30px;
+  border-radius: 10px;
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+/* Spring button effect using keyframes */
+@keyframes spring {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.3); }
+  50% { transform: scale(0.9); }
+  70% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.spring-button {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 12px 22px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+/* Hover triggers spring animation */
+.spring-button:hover {
+  animation: spring 0.5s ease;
+}
+
+/* Top button hover color */
+.button-box button:hover {
+  background-color: yellow;
+  border-radius: 5px;
+}
+
+/* Latest Chapter Button */
+.latest-chapter-button {
+  position: absolute;
+  left: 30px;
+  top: 50%;
+  transform: translateY(-50%) translateX(-100px); /* start off-screen */
+  background-color: yellow;
+  color: #111;
+  padding: 12px 20px;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  z-index: 2;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
+  opacity: 0;
+}
+
+/* Slide-in effect */
+.latest-chapter-button.show {
+  transform: translateY(-50%) translateX(0);
+  opacity: 1;
+}
+
+/* Hover spring + color change */
+.latest-chapter-button:hover {
+  transform: translateY(-50%) translateX(0) scale(1.2);
+  background-color: red;
+}
